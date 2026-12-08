@@ -1,41 +1,39 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080b1b">
-<meta name="description" content="PULSE – dein persönlicher Workspace für Aufgaben, Fokus und Ziele.">
+<meta name="description" content="PULSE – dein persönlicher Workspace für Aufgaben, Fokus, Finanzen und Ziele.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PULSE">
 <title>PULSE – Your Life, Upgraded</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
-:root{--bg:#080b1b;--panel:#111630;--panel2:#171e3c;--text:#f4f5ff;--muted:#9ba4c4;--purple:#8b5cf6;--cyan:#35d8ed;--pink:#f472b6;--green:#4ade80;--border:rgba(255,255,255,.09)}
+:root{--bg:#080b1b;--text:#f4f5ff;--muted:#9ba4c4;--purple:#8b5cf6;--cyan:#35d8ed;--border:rgba(255,255,255,.09)}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at 80% 0%,#202050 0,transparent 35%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
 button,input,select{font:inherit}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-button:disabled{opacity:.55;cursor:not-allowed}
 button{cursor:pointer;border:0}
 .app{display:flex;min-height:100vh}
-.sidebar{width:245px;background:rgba(10,14,34,.94);border-right:1px solid var(--border);padding:26px 17px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column;backdrop-filter:blur(20px)}
+.sidebar{width:245px;background:rgba(10,14,34,.94);border-right:1px solid var(--border);padding:26px 17px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}
 .logo{font:700 29px 'Space Grotesk';letter-spacing:2px;margin:0 10px 8px}
 .logo span{color:var(--cyan)}
 .tagline{font-size:11px;color:var(--muted);margin:0 10px 35px}
 .nav-label{font-size:10px;color:#687293;font-weight:800;letter-spacing:2px;margin:17px 12px 9px}
-.nav button{display:flex;align-items:center;gap:13px;width:100%;padding:13px 14px;background:transparent;color:var(--muted);border-radius:13px;text-align:left;margin:3px 0;transition:.2s;font-weight:600}
+.nav button{display:flex;align-items:center;gap:13px;width:100%;padding:13px 14px;background:transparent;color:var(--muted);border-radius:13px;text-align:left;margin:3px 0;font-weight:600}
 .nav button:hover,.nav button.active{background:linear-gradient(100deg,rgba(139,92,246,.25),rgba(53,216,237,.08));color:white}
 .nav button.active{box-shadow:inset 3px 0 var(--cyan)}
 .nav-icon{font-size:18px;width:22px;text-align:center}
 .sidebar-bottom{margin-top:auto;background:linear-gradient(140deg,#28205a,#142a4c);padding:16px;border-radius:17px}
-.sidebar-bottom strong{display:block;margin-bottom:5px}
 .sidebar-bottom p{font-size:12px;color:#c1c7e2;line-height:1.5}
 .main{margin-left:245px;width:calc(100% - 245px);padding:30px 36px 60px;max-width:1600px}
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;gap:15px}
 .eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:800}
 h1{font:700 clamp(25px,4vw,36px) 'Space Grotesk';margin:7px 0}
-.subtitle{color:var(--muted);font-size:14px}
+.subtitle,.muted{color:var(--muted)}
 .avatar{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;font-size:20px}
 .page{display:none;animation:appear .3s ease}
 .page.active{display:block}
@@ -44,14 +42,13 @@ h1{font:700 clamp(25px,4vw,36px) 'Space Grotesk';margin:7px 0}
 .card{background:linear-gradient(145deg,rgba(25,32,65,.95),rgba(15,20,43,.96));border:1px solid var(--border);border-radius:20px;padding:21px;min-width:0;box-shadow:0 12px 35px rgba(0,0,0,.12)}
 .card h3{margin:0 0 15px;font:700 17px 'Space Grotesk'}
 .stat{grid-column:span 3}
-.stat .number{font:700 31px 'Space Grotesk';margin:10px 0 4px}
+.stat .number,.number{font:700 31px 'Space Grotesk';margin:10px 0 4px}
 .stat .small{color:var(--muted);font-size:12px}
-.stat-icon{font-size:22px}
-.gradient-text{background:linear-gradient(90deg,var(--cyan),#a78bfa,var(--pink));-webkit-background-clip:text;color:transparent}
 .hero{grid-column:span 8;background:linear-gradient(115deg,#33216b,#174b70);position:relative;overflow:hidden;min-height:210px}
 .hero:after{content:"✦";position:absolute;right:35px;top:15px;font-size:130px;color:#ffffff17}
 .hero h2{font:700 27px 'Space Grotesk';max-width:430px;margin:12px 0}
 .hero p{color:#d8dcf8;max-width:420px;line-height:1.6;font-size:14px}
+.gradient-text{background:linear-gradient(90deg,var(--cyan),#a78bfa,#f472b6);-webkit-background-clip:text;color:transparent}
 .hero .btn{background:white;color:#17152d}
 .side-card{grid-column:span 4}
 .wide{grid-column:span 8}
@@ -64,7 +61,6 @@ h1{font:700 clamp(25px,4vw,36px) 'Space Grotesk';margin:7px 0}
 .btn.danger{background:#642b4b}
 .btn.small{padding:7px 10px;font-size:12px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.muted{color:var(--muted)}
 .progress{height:8px;background:#29304e;border-radius:20px;overflow:hidden;margin:13px 0}
 .progress span{height:100%;display:block;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:20px}
 .task-list{display:grid;gap:10px}
@@ -83,12 +79,6 @@ input:focus,select:focus{border-color:var(--purple)}
 .timer-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
 .goal{padding:15px;background:#171e3b;border-radius:14px;margin:10px 0}
 .goal h4{margin:0 0 5px}
-.chat{height:330px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:10px;background:#0d132b;border-radius:14px}
-.message{padding:11px 14px;border-radius:13px;max-width:85%;font-size:13px;line-height:1.55;white-space:pre-wrap}
-.message.bot{background:#20294c;align-self:flex-start}
-.message.user{background:linear-gradient(110deg,#7049ce,#376dba);align-self:flex-end}
-.suggestions{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
-.suggestions button{font-size:11px}
 .plan{position:relative;overflow:hidden}
 .plan.featured{border-color:#8b5cf6;background:linear-gradient(150deg,#30215f,#151c3c)}
 .price{font:700 34px 'Space Grotesk';margin:14px 0 5px}
@@ -101,10 +91,9 @@ input:focus,select:focus{border-color:var(--purple)}
 .bar{background:linear-gradient(0deg,#586eea,var(--cyan));border-radius:7px 7px 2px 2px;min-height:5px;margin-bottom:8px}
 .empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 footer{text-align:center;color:#626d90;font-size:11px;margin-top:35px}
-.mobile-menu{display:none}
 .toast{position:fixed;bottom:22px;right:22px;background:#252e55;border:1px solid #5363a0;color:white;padding:13px 18px;border-radius:12px;z-index:20;opacity:0;transform:translateY(15px);transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:none}
-@media(max-width:950px){.sidebar{width:210px}.main{margin-left:210px;width:calc(100% - 210px);padding:24px}.stat{grid-column:span 6}.hero{grid-column:span 12}.side-card{grid-column:span 12}}
+@media(max-width:950px){.sidebar{width:210px}.main{margin-left:210px;width:calc(100% - 210px);padding:24px}.stat{grid-column:span 6}.hero,.side-card{grid-column:span 12}}
 @media(max-width:650px){
 .form-row{flex-wrap:wrap}.form-row>*{flex:1 1 100%;max-width:none!important}.form-row .btn{width:100%}.task{flex-wrap:wrap}
 .sidebar{width:100%;height:auto;inset:auto 0 0 0;padding:8px;background:#0c1128;border-right:0;border-top:1px solid var(--border)}
@@ -121,460 +110,175 @@ footer{text-align:center;color:#626d90;font-size:11px;margin-top:35px}
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="logo">PUL<span>SE</span></div>
-  <div class="tagline">YOUR LIFE, UPGRADED</div>
-  <nav class="nav">
-    <div class="nav-label">WORKSPACE</div>
-    <button class="active" data-page="dashboard"><span class="nav-icon">⌂</span>Übersicht</button>
-    <button data-page="tasks"><span class="nav-icon">✓</span>Aufgaben</button>
-    <button data-page="focus"><span class="nav-icon">◷</span>Fokus</button>
-    <button data-page="finance"><span class="nav-icon">€</span>Finanzen</button>
-    <button data-page="goals"><span class="nav-icon">◎</span>Ziele</button>
-    <div class="nav-label">PERSONAL</div>
-    <button data-page="assistant"><span class="nav-icon">✧</span>KI-Assistent</button>
-    <button data-page="profile"><span class="nav-icon">♙</span>Profil</button>
-    <button data-page="premium"><span class="nav-icon">♛</span>Mitgliedschaft</button>
-  </nav>
-  <div class="sidebar-bottom">
-    <strong>✨ Keep moving!</strong>
-    <p>Kleine Schritte. Große Veränderungen. Dein Tag gehört dir.</p>
-  </div>
+<div class="logo">PUL<span>SE</span></div>
+<div class="tagline">YOUR LIFE, UPGRADED</div>
+<nav class="nav">
+<div class="nav-label">WORKSPACE</div>
+<button class="active" data-page="dashboard"><span class="nav-icon">⌂</span>Übersicht</button>
+<button data-page="tasks"><span class="nav-icon">✓</span>Aufgaben</button>
+<button data-page="focus"><span class="nav-icon">◷</span>Fokus</button>
+<button data-page="finance"><span class="nav-icon">€</span>Finanzen</button>
+<button data-page="goals"><span class="nav-icon">◎</span>Ziele</button>
+<div class="nav-label">PERSONAL</div>
+<button data-page="profile"><span class="nav-icon">♙</span>Profil</button>
+<button data-page="premium"><span class="nav-icon">♛</span>Mitgliedschaft</button>
+</nav>
+<div class="sidebar-bottom"><strong>✨ Keep moving!</strong><p>Kleine Schritte. Große Veränderungen. Dein Tag gehört dir.</p></div>
 </aside>
-
 <main class="main">
-<header class="topbar">
-  <div>
-    <div class="eyebrow">DEIN PERSÖNLICHER WORKSPACE</div>
-    <h1 id="pageTitle">Deine Übersicht</h1>
-    <div class="subtitle" id="todayDate"></div>
-  </div>
-  <div class="avatar" id="avatar">⚡</div>
-</header>
+<header class="topbar"><div><div class="eyebrow">DEIN PERSÖNLICHER WORKSPACE</div><h1 id="pageTitle">Deine Übersicht</h1><div class="subtitle" id="todayDate"></div></div><div class="avatar" id="avatar">⚡</div></header>
 
 <section class="page active" id="dashboard">
-  <div class="grid">
-    <div class="card hero">
-      <div class="eyebrow">WILLKOMMEN BEI PULSE</div>
-      <h2>Mach heute zu deinem <span class="gradient-text">besten Tag.</span></h2>
-      <p>Organisiere deinen Alltag, konzentriere dich auf deine Ziele und behalte den Überblick.</p>
-      <button class="btn" onclick="showPage('tasks')">Aufgaben ansehen →</button>
-    </div>
-    <div class="card side-card">
-      <div class="row"><h3>Dein Tagesfortschritt</h3><span>⚡</span></div>
-      <div class="number" id="dashProgress">0%</div>
-      <div class="progress"><span id="dashBar" style="width:0%"></span></div>
-      <div class="muted" id="dashTasks">Noch keine Aufgaben erledigt</div>
-    </div>
-    <div class="card stat"><div class="stat-icon">✓</div><div class="number" id="statTasks">0</div><div class="small">Erledigte Aufgaben</div></div>
-    <div class="card stat"><div class="stat-icon">◎</div><div class="number" id="statGoals">0</div><div class="small">Deine Ziele</div></div>
-    <div class="card stat"><div class="stat-icon">€</div><div class="number" id="statBalance">0 €</div><div class="small">Finanzsaldo</div></div>
-    <div class="card stat"><div class="stat-icon">◷</div><div class="number" id="statFocus">0</div><div class="small">Fokusminuten</div></div>
-    <div class="card wide">
-      <div class="row"><h3>Deine Aufgaben</h3><button class="btn small secondary" onclick="showPage('tasks')">Alle ansehen</button></div>
-      <div id="dashTaskList" class="task-list"></div>
-    </div>
-    <div class="card side-card">
-      <h3>Dein Wochenüberblick</h3>
-      <div class="chart" id="weekChart"></div>
-      <div class="muted" style="font-size:11px">Erledigte Aufgaben pro Tag</div>
-    </div>
-  </div>
+<div class="grid">
+<div class="card hero"><div class="eyebrow">WILLKOMMEN BEI PULSE</div><h2>Mach heute zu deinem <span class="gradient-text">besten Tag.</span></h2><p>Organisiere deinen Alltag, konzentriere dich auf deine Ziele und behalte den Überblick.</p><button class="btn" onclick="showPage('tasks')">Aufgaben ansehen →</button></div>
+<div class="card side-card"><div class="row"><h3>Dein Tagesfortschritt</h3><span>⚡</span></div><div class="number" id="dashProgress">0%</div><div class="progress"><span id="dashBar" style="width:0%"></span></div><div class="muted" id="dashTasks">Noch keine Aufgaben erledigt</div></div>
+<div class="card stat"><div class="stat-icon">✓</div><div class="number" id="statTasks">0</div><div class="small">Erledigte Aufgaben</div></div>
+<div class="card stat"><div class="stat-icon">◎</div><div class="number" id="statGoals">0</div><div class="small">Deine Ziele</div></div>
+<div class="card stat"><div class="stat-icon">€</div><div class="number" id="statBalance">0 €</div><div class="small">Finanzsaldo</div></div>
+<div class="card stat"><div class="stat-icon">◷</div><div class="number" id="statFocus">0</div><div class="small">Fokusminuten</div></div>
+<div class="card wide"><div class="row"><h3>Deine Aufgaben</h3><button class="btn small secondary" onclick="showPage('tasks')">Alle ansehen</button></div><div id="dashTaskList" class="task-list"></div></div>
+<div class="card side-card"><h3>Dein Wochenüberblick</h3><div class="chart" id="weekChart"></div><div class="muted" style="font-size:11px">Erledigte Aufgaben pro Tag</div></div>
+</div>
 </section>
 
 <section class="page" id="tasks">
-  <div class="grid">
-    <div class="card full">
-      <div class="row"><div><h3>Deine Aufgaben</h3><div class="muted">Bring Ordnung in deinen Tag.</div></div><span class="badge" id="taskCount">0 Aufgaben</span></div>
-      <form class="form-row" id="taskForm">
-        <input id="taskInput" placeholder="Was möchtest du erledigen?" required>
-        <select id="taskPriority" style="max-width:130px"><option>Normal</option><option>Wichtig</option><option>Dringend</option></select>
-        <button class="btn">+ Hinzufügen</button>
-      </form>
-      <div class="task-list" id="taskList"></div>
-    </div>
-  </div>
+<div class="grid"><div class="card full">
+<div class="row"><div><h3>Deine Aufgaben</h3><div class="muted">Bring Ordnung in deinen Tag.</div></div><span class="badge" id="taskCount">0 Aufgaben</span></div>
+<form class="form-row" id="taskForm"><input id="taskInput" placeholder="Was möchtest du erledigen?" required><select id="taskPriority" style="max-width:130px"><option>Normal</option><option>Wichtig</option><option>Dringend</option></select><button class="btn">+ Hinzufügen</button></form>
+<div class="task-list" id="taskList"></div>
+</div></div>
 </section>
 
 <section class="page" id="focus">
-  <div class="grid">
-    <div class="card half">
-      <div class="eyebrow">DEEP WORK MODE</div>
-      <h3>Deine Fokuszeit</h3>
-      <div class="timer">
-        <div class="timer-label" id="timerLabel">BEREIT?</div>
-        <div class="timer-display" id="timerDisplay">25:00</div>
-        <div class="muted">Konzentriere dich auf eine Sache.</div>
-        <div class="timer-controls">
-          <button class="btn" id="timerStart" onclick="toggleTimer()">Start</button>
-          <button class="btn secondary" onclick="resetTimer()">Zurücksetzen</button>
-        </div>
-      </div>
-    </div>
-    <div class="card half">
-      <h3>Deine Fokus-Sessions</h3>
-      <div class="number" id="focusTotal">0</div>
-      <div class="muted">Minuten insgesamt gespeichert</div>
-      <div class="progress"><span id="focusBar" style="width:0%"></span></div>
-      <p class="muted" style="font-size:13px;line-height:1.7">Tipp: Lege dein Handy zur Seite, schließe unnötige Tabs und konzentriere dich auf eine Aufgabe.</p>
-      <button class="btn secondary" onclick="setTimer(15)">15 Minuten</button>
-      <button class="btn secondary" onclick="setTimer(25)">25 Minuten</button>
-      <button class="btn secondary" onclick="setTimer(45)">45 Minuten</button>
-    </div>
-  </div>
+<div class="grid">
+<div class="card half"><div class="eyebrow">DEEP WORK MODE</div><h3>Deine Fokuszeit</h3><div class="timer"><div class="timer-label" id="timerLabel">BEREIT?</div><div class="timer-display" id="timerDisplay">25:00</div><div class="muted">Konzentriere dich auf eine Sache.</div><div class="timer-controls"><button class="btn" id="timerStart" onclick="toggleTimer()">Start</button><button class="btn secondary" onclick="resetTimer()">Zurücksetzen</button></div></div></div>
+<div class="card half"><h3>Deine Fokus-Sessions</h3><div class="number" id="focusTotal">0</div><div class="muted">Minuten insgesamt gespeichert</div><div class="progress"><span id="focusBar" style="width:0%"></span></div><p class="muted" style="font-size:13px;line-height:1.7">Tipp: Lege dein Handy zur Seite, schließe unnötige Tabs und konzentriere dich auf eine Aufgabe.</p><button class="btn secondary" onclick="setTimer(15)">15 Minuten</button> <button class="btn secondary" onclick="setTimer(25)">25 Minuten</button> <button class="btn secondary" onclick="setTimer(45)">45 Minuten</button></div>
+</div>
 </section>
 
 <section class="page" id="finance">
-  <div class="grid">
-    <div class="card stat"><div class="small">Einnahmen</div><div class="number" id="incomeTotal">0 €</div></div>
-    <div class="card stat"><div class="small">Ausgaben</div><div class="number" id="expenseTotal">0 €</div></div>
-    <div class="card stat"><div class="small">Saldo</div><div class="number" id="balanceTotal">0 €</div></div>
-    <div class="card full">
-      <h3>Neuen Eintrag erstellen</h3>
-      <form id="financeForm" class="form-row">
-        <input id="financeName" placeholder="Beschreibung" required>
-        <input id="financeAmount" type="number" min="0.01" step="0.01" placeholder="Betrag (€)" required>
-        <select id="financeType"><option value="income">Einnahme</option><option value="expense">Ausgabe</option></select>
-        <button class="btn">Speichern</button>
-      </form>
-      <div id="financeList" class="task-list"></div>
-      <p class="muted" style="font-size:11px">Demo-Funktion: keine Verbindung zu einem Bankkonto.</p>
-    </div>
-  </div>
+<div class="grid">
+<div class="card stat"><div class="small">Einnahmen</div><div class="number" id="incomeTotal">0 €</div></div>
+<div class="card stat"><div class="small">Ausgaben</div><div class="number" id="expenseTotal">0 €</div></div>
+<div class="card stat"><div class="small">Saldo</div><div class="number" id="balanceTotal">0 €</div></div>
+<div class="card full"><h3>Neuen Eintrag erstellen</h3><form id="financeForm" class="form-row"><input id="financeName" placeholder="Beschreibung" required><input id="financeAmount" type="number" min="0.01" step="0.01" placeholder="Betrag (€)" required><select id="financeType"><option value="income">Einnahme</option><option value="expense">Ausgabe</option></select><button class="btn">Speichern</button></form><div id="financeList" class="task-list"></div><p class="muted" style="font-size:11px">Demo-Funktion: keine Verbindung zu einem Bankkonto.</p></div>
+</div>
 </section>
 
 <section class="page" id="goals">
-  <div class="grid">
-    <div class="card full">
-      <h3>Deine persönlichen Ziele</h3>
-      <form id="goalForm" class="form-row">
-        <input id="goalInput" placeholder="Dein neues Ziel ..." required>
-        <button class="btn">+ Ziel erstellen</button>
-      </form>
-      <div id="goalList"></div>
-    </div>
-  </div>
-</section>
-
-<section class="page" id="assistant">
-  <div class="grid">
-    <div class="card full">
-      <div class="row"><div><div class="eyebrow">PULSE INTELLIGENCE</div><h3>Dein persönlicher Assistent</h3></div><span class="badge">DEMO-MODUS</span></div>
-      <div class="chat" id="chat">
-        <div class="message bot">Hey! Ich bin dein PULSE-Assistent. Du kannst mir eigene Fragen stellen. Ich versuche, dir mit meinen eingebauten Funktionen zu helfen. Was möchtest du wissen?</div>
-      </div>
-      <div class="suggestions">
-        <button class="btn small secondary" onclick="quickAsk('Wie organisiere ich meinen Tag?')">Tag organisieren</button>
-        <button class="btn small secondary" onclick="quickAsk('Gib mir Motivation')">Motivation</button>
-        <button class="btn small secondary" onclick="quickAsk('Wie lerne ich besser?')">Lerntipps</button>
-        <button class="btn small secondary" onclick="quickAsk('Was kann ich heute erledigen?')">Meine Aufgaben</button>
-      </div>
-      <form id="chatForm" class="form-row">
-        <input id="chatInput" placeholder="Schreibe deine eigene Frage ..." autocomplete="off" required>
-        <button class="btn">Senden ↑</button>
-      </form>
-      <p class="muted" style="font-size:11px">Der Assistent verwendet lokale Antwortregeln und ist nicht mit einer echten KI oder dem Internet verbunden.</p>
-    </div>
-  </div>
+<div class="grid"><div class="card full"><h3>Deine persönlichen Ziele</h3><form id="goalForm" class="form-row"><input id="goalInput" placeholder="Dein neues Ziel ..." required><button class="btn">+ Ziel erstellen</button></form><div id="goalList"></div></div></div>
 </section>
 
 <section class="page" id="profile">
-  <div class="grid">
-    <div class="card half">
-      <h3>Dein Profil</h3>
-      <label class="muted">Dein Name</label>
-      <input id="profileName" placeholder="Wie sollen wir dich nennen?">
-      <button class="btn" style="margin-top:12px" onclick="saveProfile()">Profil speichern</button>
-    </div>
-    <div class="card half">
-      <h3>Deine PULSE-Daten</h3>
-      <p class="muted">Deine Einträge werden auf diesem Gerät in diesem Browser gespeichert. Sie werden nicht automatisch mit anderen Geräten synchronisiert.</p>
-      <div class="form-row">
-        <button class="btn secondary" onclick="exportBackup()">Backup herunterladen</button>
-        <button class="btn secondary" onclick="$('importBackup').click()">Backup importieren</button>
-      </div>
-      <input id="importBackup" type="file" accept="application/json,.json" hidden onchange="importBackupFile(event)">
-      <button class="btn danger" onclick="clearData()">Alle App-Daten zurücksetzen</button>
-    </div>
-    <div class="card full">
-      <h3>PULSE auf einem anderen Gerät nutzen</h3>
-      <p class="muted" style="line-height:1.7">Veröffentliche PULSE zuerst unter einer HTTPS-Webadresse. Auf dem iPhone oder iPad öffnest du diese Adresse in Safari, tippst auf „Teilen“ und wählst „Zum Home-Bildschirm“. Auf Android öffnest du die Adresse in Chrome und wählst im Browser-Menü „Zum Startbildschirm hinzufügen“ oder „App installieren“.</p>
-      <p class="muted" style="font-size:11px">Das Hinzufügen zum Home-Bildschirm macht aus dieser HTML-Web-App noch keine native App und synchronisiert deine Daten nicht automatisch.</p>
-    </div>
-  </div>
+<div class="grid">
+<div class="card half"><h3>Dein Profil</h3><label class="muted">Dein Name</label><input id="profileName" placeholder="Wie sollen wir dich nennen?"><button class="btn" style="margin-top:12px" onclick="saveProfile()">Profil speichern</button></div>
+<div class="card half"><h3>Deine PULSE-Daten</h3><p class="muted">Deine Einträge werden auf diesem Gerät in diesem Browser gespeichert. Sie werden nicht automatisch mit anderen Geräten synchronisiert.</p><div class="form-row"><button class="btn secondary" onclick="exportBackup()">Backup herunterladen</button><button class="btn secondary" onclick="$('importBackup').click()">Backup importieren</button></div><input id="importBackup" type="file" accept="application/json,.json" hidden onchange="importBackupFile(event)"><button class="btn danger" onclick="clearData()">Alle App-Daten zurücksetzen</button></div>
+<div class="card full"><h3>PULSE auf einem anderen Gerät nutzen</h3><p class="muted" style="line-height:1.7">Veröffentliche PULSE zuerst unter einer HTTPS-Webadresse. Auf dem iPhone oder iPad öffnest du diese Adresse in Safari, tippst auf „Teilen“ und wählst „Zum Home-Bildschirm“. Auf Android öffnest du die Adresse in Chrome und wählst im Browser-Menü „Zum Startbildschirm hinzufügen“ oder „App installieren“.</p><p class="muted" style="font-size:11px">Das Hinzufügen zum Home-Bildschirm macht aus dieser HTML-Web-App noch keine native App und synchronisiert deine Daten nicht automatisch.</p></div>
+</div>
 </section>
 
 <section class="page" id="premium">
-  <div style="text-align:center;margin:15px 0 25px">
-    <div class="eyebrow">PULSE MEMBERSHIP</div>
-    <h1>Upgrade your <span class="gradient-text">experience.</span></h1>
-    <p class="muted">Wähle das Paket, das zu dir passt.</p>
-  </div>
-  <div class="grid">
-    <div class="card third plan">
-      <h3>Premium</h3><div class="price">3,99 € <small>/ 3 Monate</small></div>
-      <p class="muted">Der perfekte Einstieg.</p>
-      <ul><li>Alle Basisfunktionen</li><li>Aufgaben und Ziele</li><li>Fokus-Timer</li><li>Persönliche Übersicht</li></ul>
-      <button class="btn" onclick="choosePlan('Premium – 3,99 € / 3 Monate')">Premium auswählen</button>
-    </div>
-    <div class="card third plan featured">
-      <div class="row"><h3>Ultimate Edition</h3><span class="badge">TOP PAKET</span></div>
-      <div class="price">6,99 € <small>/ 3 Monate</small></div>
-      <p class="muted">Das volle PULSE-Erlebnis.</p>
-      <ul><li>Alle Premium-Funktionen</li><li>Erweiterte Statistiken</li><li>Mehr Personalisierung</li><li>Zusätzliche Tools</li></ul>
-      <button class="btn" onclick="choosePlan('Ultimate Edition – 6,99 € / 3 Monate')">Ultimate auswählen</button>
-    </div>
-    <div class="card third plan">
-      <h3>Fulltime</h3><div class="price">20 € <small>/ einmalig</small></div>
-      <p class="muted">Einmal auswählen, dauerhaft nutzen.</p>
-      <ul><li>Lebenslanger Zugriff</li><li>Alle enthaltenen Funktionen</li><li>Kein wiederkehrendes Abo</li><li>Einmaliger Betrag</li></ul>
-      <button class="btn" onclick="choosePlan('Fulltime – 20 € einmalig')">Fulltime auswählen</button>
-    </div>
-    <div class="card full">
-      <h3>Deine Auswahl</h3>
-      <p id="selectedPlan" class="muted">Du hast noch kein Paket ausgewählt.</p>
-      <p class="muted" style="font-size:11px">Wichtig: Dies ist nur eine Demo-Auswahl. Es werden keine Zahlungen ausgelöst und keine Abos abgeschlossen. Für echte Käufe wäre ein sicher eingerichteter Zahlungsdienst erforderlich.</p>
-    </div>
-  </div>
+<div style="text-align:center;margin:15px 0 25px"><div class="eyebrow">PULSE MEMBERSHIP</div><h1>Upgrade your <span class="gradient-text">experience.</span></h1><p class="muted">Wähle das Paket, das zu dir passt.</p></div>
+<div class="grid">
+<div class="card third plan"><h3>Premium</h3><div class="price">3,99 € <small>/ 3 Monate</small></div><p class="muted">Der perfekte Einstieg.</p><ul><li>Alle Basisfunktionen</li><li>Aufgaben und Ziele</li><li>Fokus-Timer</li><li>Persönliche Übersicht</li></ul><button class="btn" onclick="choosePlan('Premium – 3,99 € / 3 Monate')">Premium auswählen</button></div>
+<div class="card third plan featured"><div class="row"><h3>Ultimate Edition</h3><span class="badge">TOP PAKET</span></div><div class="price">6,99 € <small>/ 3 Monate</small></div><p class="muted">Das volle PULSE-Erlebnis.</p><ul><li>Alle Premium-Funktionen</li><li>Erweiterte Statistiken</li><li>Mehr Personalisierung</li><li>Zusätzliche Tools</li></ul><button class="btn" onclick="choosePlan('Ultimate Edition – 6,99 € / 3 Monate')">Ultimate auswählen</button></div>
+<div class="card third plan"><h3>Fulltime</h3><div class="price">20 € <small>/ einmalig</small></div><p class="muted">Einmal auswählen, dauerhaft nutzen.</p><ul><li>Lebenslanger Zugriff</li><li>Alle enthaltenen Funktionen</li><li>Kein wiederkehrendes Abo</li><li>Einmaliger Betrag</li></ul><button class="btn" onclick="choosePlan('Fulltime – 20 € einmalig')">Fulltime auswählen</button></div>
+<div class="card full"><h3>Deine Auswahl</h3><p id="selectedPlan" class="muted">Du hast noch kein Paket ausgewählt.</p><p class="muted" style="font-size:11px">Wichtig: Dies ist nur eine Demo-Auswahl. Es werden keine Zahlungen ausgelöst und keine Abos abgeschlossen. Für echte Käufe wäre ein sicher eingerichteter Zahlungsdienst erforderlich.</p></div>
+</div>
 </section>
-
-<footer>PULSE © 2026 · YOUR LIFE, UPGRADED · VERSION 1.1</footer>
+<footer>PULSE © 2026 · YOUR LIFE, UPGRADED · VERSION 1.2 · OHNE KI</footer>
 </main>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-const $ = id => document.getElementById(id);
-const KEY = "pulseUltimate_allInOne_v1";
-let data = loadData();
-
+const $=id=>document.getElementById(id);
+const KEY="pulseUltimate_allInOne_v1";
+let data=loadData();
 function loadData(){
-  try{
-    return JSON.parse(localStorage.getItem(KEY)) || {tasks:[],goals:[],finance:[],focus:0,name:"",selectedPlan:""};
-  }catch(e){
-    return {tasks:[],goals:[],finance:[],focus:0,name:"",selectedPlan:""};
-  }
+try{return JSON.parse(localStorage.getItem(KEY))||{tasks:[],goals:[],finance:[],focus:0,name:"",selectedPlan:""}}
+catch(e){return{tasks:[],goals:[],finance:[],focus:0,name:"",selectedPlan:""}}
 }
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(data));}
-  catch(e){toast("Speichern ist in diesem Browser nicht verfügbar.");}
-}
-function toast(message){
-  $("toast").textContent=message;
-  $("toast").classList.add("show");
-  setTimeout(()=>$("toast").classList.remove("show"),2600);
-}
-function escapeHTML(s){
-  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-const pageNames={dashboard:"Deine Übersicht",tasks:"Deine Aufgaben",focus:"Fokuszeit",finance:"Deine Finanzen",goals:"Deine Ziele",assistant:"KI-Assistent",profile:"Dein Profil",premium:"Mitgliedschaft"};
-function showPage(id){
-  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-  $("pageTitle").textContent=pageNames[id]||"PULSE";
-  window.scrollTo({top:0,behavior:"smooth"});
-}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast("Speichern ist nicht verfügbar.")}}
+function toast(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const pageNames={dashboard:"Deine Übersicht",tasks:"Deine Aufgaben",focus:"Fokuszeit",finance:"Deine Finanzen",goals:"Deine Ziele",profile:"Dein Profil",premium:"Mitgliedschaft"};
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));$("pageTitle").textContent=pageNames[id]||"PULSE";window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
 function renderTasks(){
-  const open=data.tasks.filter(t=>!t.done);
-  const completed=data.tasks.filter(t=>t.done);
-  const html=t=>`<div class="task ${t.done?"done":""}">
-    <input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${t.id})">
-    <span class="task-name">${escapeHTML(t.name)}</span>
-    <span class="pill">${escapeHTML(t.priority)}</span>
-    <button class="btn small danger" onclick="deleteTask(${t.id})">✕</button>
-  </div>`;
-  $("taskList").innerHTML=data.tasks.length?data.tasks.map(html).join(""):'<div class="empty">Noch keine Aufgaben. Füge deine erste Aufgabe hinzu!</div>';
-  $("dashTaskList").innerHTML=open.length?open.slice(0,4).map(html).join(""):'<div class="empty">Alles erledigt oder noch nichts geplant. ✨</div>';
-  $("taskCount").textContent=data.tasks.length+" Aufgaben";
-  const percent=data.tasks.length?Math.round(completed.length/data.tasks.length*100):0;
-  $("dashProgress").textContent=percent+"%";
-  $("dashBar").style.width=percent+"%";
-  $("dashTasks").textContent=completed.length+" von "+data.tasks.length+" Aufgaben erledigt";
-  $("statTasks").textContent=completed.length;
+const open=data.tasks.filter(t=>!t.done),completed=data.tasks.filter(t=>t.done);
+const html=t=>`<div class="task ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${t.id})"><span class="task-name">${escapeHTML(t.name)}</span><span class="pill">${escapeHTML(t.priority)}</span><button class="btn small danger" onclick="deleteTask(${t.id})">✕</button></div>`;
+$("taskList").innerHTML=data.tasks.length?data.tasks.map(html).join(""):'<div class="empty">Noch keine Aufgaben. Füge deine erste Aufgabe hinzu!</div>';
+$("dashTaskList").innerHTML=open.length?open.slice(0,4).map(html).join(""):'<div class="empty">Alles erledigt oder noch nichts geplant. ✨</div>';
+$("taskCount").textContent=data.tasks.length+" Aufgaben";
+const percent=data.tasks.length?Math.round(completed.length/data.tasks.length*100):0;
+$("dashProgress").textContent=percent+"%";$("dashBar").style.width=percent+"%";
+$("dashTasks").textContent=completed.length+" von "+data.tasks.length+" Aufgaben erledigt";
+$("statTasks").textContent=completed.length;
 }
-$("taskForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  data.tasks.unshift({id:Date.now(),createdAt:new Date().toISOString(),name:$("taskInput").value.trim(),priority:$("taskPriority").value,done:false});
-  $("taskInput").value="";save();renderAll();toast("Aufgabe hinzugefügt!");
-});
-function toggleTask(id){
-  const t=data.tasks.find(t=>t.id===id);
-  if(t){t.done=!t.done;t.completedAt=t.done?new Date().toISOString():null;}
-  save();renderAll();
-}
-function deleteTask(id){data.tasks=data.tasks.filter(t=>t.id!==id);save();renderAll();toast("Aufgabe gelöscht.");}
+$("taskForm").addEventListener("submit",e=>{e.preventDefault();data.tasks.unshift({id:Date.now(),createdAt:new Date().toISOString(),name:$("taskInput").value.trim(),priority:$("taskPriority").value,done:false});$("taskInput").value="";save();renderAll();toast("Aufgabe hinzugefügt!")});
+function toggleTask(id){const t=data.tasks.find(t=>t.id===id);if(t){t.done=!t.done;t.completedAt=t.done?new Date().toISOString():null}save();renderAll()}
+function deleteTask(id){data.tasks=data.tasks.filter(t=>t.id!==id);save();renderAll();toast("Aufgabe gelöscht.")}
 
 function renderGoals(){
-  $("goalList").innerHTML=data.goals.length?data.goals.map(g=>`
-    <div class="goal">
-      <div class="row"><div><h4>${escapeHTML(g.name)}</h4><div class="muted" style="font-size:11px">${g.done?"Ziel erreicht":"Bleib dran!"}</div></div>
-      <div style="display:flex;gap:7px"><button class="btn small secondary" onclick="toggleGoal(${g.id})">${g.done?"Rückgängig":"Erledigt"}</button><button class="btn small danger" onclick="deleteGoal(${g.id})">✕</button></div></div>
-      <div class="progress"><span style="width:${g.done?100:0}%"></span></div>
-    </div>`).join(""):'<div class="empty">Noch keine Ziele festgelegt.</div>';
-  $("statGoals").textContent=data.goals.filter(g=>g.done).length+"/"+data.goals.length;
+$("goalList").innerHTML=data.goals.length?data.goals.map(g=>`<div class="goal"><div class="row"><div><h4>${escapeHTML(g.name)}</h4><div class="muted" style="font-size:11px">${g.done?"Ziel erreicht":"Bleib dran!"}</div></div><div style="display:flex;gap:7px"><button class="btn small secondary" onclick="toggleGoal(${g.id})">${g.done?"Rückgängig":"Erledigt"}</button><button class="btn small danger" onclick="deleteGoal(${g.id})">✕</button></div></div><div class="progress"><span style="width:${g.done?100:0}%"></span></div></div>`).join(""):'<div class="empty">Noch keine Ziele festgelegt.</div>';
+$("statGoals").textContent=data.goals.filter(g=>g.done).length+"/"+data.goals.length;
 }
-$("goalForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  data.goals.push({id:Date.now(),name:$("goalInput").value.trim(),done:false});
-  $("goalInput").value="";save();renderAll();toast("Neues Ziel erstellt!");
-});
-function toggleGoal(id){let g=data.goals.find(g=>g.id===id);if(g)g.done=!g.done;save();renderAll();}
-function deleteGoal(id){data.goals=data.goals.filter(g=>g.id!==id);save();renderAll();}
+$("goalForm").addEventListener("submit",e=>{e.preventDefault();data.goals.push({id:Date.now(),name:$("goalInput").value.trim(),done:false});$("goalInput").value="";save();renderAll();toast("Neues Ziel erstellt!")});
+function toggleGoal(id){let g=data.goals.find(g=>g.id===id);if(g)g.done=!g.done;save();renderAll()}
+function deleteGoal(id){data.goals=data.goals.filter(g=>g.id!==id);save();renderAll()}
 
 function renderFinance(){
-  let income=0,expense=0;
-  data.finance.forEach(f=>f.type==="income"?income+=f.amount:expense+=f.amount);
-  const balance=income-expense;
-  const money=n=>n.toLocaleString("de-DE",{style:"currency",currency:"EUR"});
-  $("incomeTotal").textContent=money(income);
-  $("expenseTotal").textContent=money(expense);
-  $("balanceTotal").textContent=money(balance);
-  $("statBalance").textContent=money(balance);
-  $("financeList").innerHTML=data.finance.length?data.finance.map(f=>`
-    <div class="task"><span>${f.type==="income"?"🟢":"🔴"}</span><span class="task-name">${escapeHTML(f.name)}</span>
-    <strong>${f.type==="income"?"+":"−"}${money(f.amount)}</strong>
-    <button class="btn small danger" onclick="deleteFinance(${f.id})">✕</button></div>`).join(""):'<div class="empty">Noch keine Einträge.</div>';
+let income=0,expense=0;data.finance.forEach(f=>f.type==="income"?income+=f.amount:expense+=f.amount);
+const balance=income-expense,money=n=>n.toLocaleString("de-DE",{style:"currency",currency:"EUR"});
+$("incomeTotal").textContent=money(income);$("expenseTotal").textContent=money(expense);$("balanceTotal").textContent=money(balance);$("statBalance").textContent=money(balance);
+$("financeList").innerHTML=data.finance.length?data.finance.map(f=>`<div class="task"><span>${f.type==="income"?"🟢":"🔴"}</span><span class="task-name">${escapeHTML(f.name)}</span><strong>${f.type==="income"?"+":"−"}${money(f.amount)}</strong><button class="btn small danger" onclick="deleteFinance(${f.id})">✕</button></div>`).join(""):'<div class="empty">Noch keine Einträge.</div>';
 }
-$("financeForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  data.finance.unshift({id:Date.now(),name:$("financeName").value.trim(),amount:Number($("financeAmount").value),type:$("financeType").value});
-  $("financeName").value="";$("financeAmount").value="";
-  save();renderAll();toast("Finanzeintrag gespeichert!");
-});
-function deleteFinance(id){data.finance=data.finance.filter(f=>f.id!==id);save();renderAll();}
+$("financeForm").addEventListener("submit",e=>{e.preventDefault();data.finance.unshift({id:Date.now(),name:$("financeName").value.trim(),amount:Number($("financeAmount").value),type:$("financeType").value});$("financeName").value="";$("financeAmount").value="";save();renderAll();toast("Finanzeintrag gespeichert!")});
+function deleteFinance(id){data.finance=data.finance.filter(f=>f.id!==id);save();renderAll()}
 
 let timerSeconds=1500,timerRemaining=1500,timerInterval=null,timerRunning=false;
-function updateTimer(){
-  const m=Math.floor(timerRemaining/60),s=timerRemaining%60;
-  $("timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
-  $("timerStart").textContent=timerRunning?"Pause":"Start";
-}
+function updateTimer(){const m=Math.floor(timerRemaining/60),s=timerRemaining%60;$("timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("timerStart").textContent=timerRunning?"Pause":"Start"}
 function toggleTimer(){
-  if(timerRunning){clearInterval(timerInterval);timerRunning=false;updateTimer();return;}
-  timerRunning=true;updateTimer();
-  timerInterval=setInterval(()=>{
-    timerRemaining--;updateTimer();
-    if(timerRemaining<=0){
-      clearInterval(timerInterval);timerRunning=false;
-      data.focus+=Math.round(timerSeconds/60);save();renderAll();
-      $("timerLabel").textContent="SESSION GESCHAFFT!";
-      toast("Super! Deine Fokus-Session ist beendet.");
-      timerRemaining=timerSeconds;updateTimer();
-    }
-  },1000);
+if(timerRunning){clearInterval(timerInterval);timerRunning=false;updateTimer();return}
+timerRunning=true;updateTimer();
+timerInterval=setInterval(()=>{timerRemaining--;updateTimer();if(timerRemaining<=0){clearInterval(timerInterval);timerRunning=false;data.focus+=Math.round(timerSeconds/60);save();renderAll();$("timerLabel").textContent="SESSION GESCHAFFT!";toast("Super! Deine Fokus-Session ist beendet.");timerRemaining=timerSeconds;updateTimer()}},1000);
 }
-function resetTimer(){
-  clearInterval(timerInterval);timerRunning=false;timerRemaining=timerSeconds;
-  $("timerLabel").textContent="BEREIT?";updateTimer();
-}
-function setTimer(minutes){timerSeconds=minutes*60;resetTimer();toast(minutes+" Minuten eingestellt.");}
+function resetTimer(){clearInterval(timerInterval);timerRunning=false;timerRemaining=timerSeconds;$("timerLabel").textContent="BEREIT?";updateTimer()}
+function setTimer(minutes){timerSeconds=minutes*60;resetTimer();toast(minutes+" Minuten eingestellt.")}
+function renderFocus(){$("focusTotal").textContent=data.focus;$("statFocus").textContent=data.focus;$("focusBar").style.width=Math.min(100,data.focus/120*100)+"%"}
+function choosePlan(plan){data.selectedPlan=plan;save();$("selectedPlan").textContent="Ausgewählt: "+plan;toast("Demo-Auswahl gespeichert.")}
+function saveProfile(){data.name=$("profileName").value.trim();save();updateProfile();toast("Profil gespeichert!")}
+function updateProfile(){$("profileName").value=data.name||"";$("avatar").textContent=data.name?data.name.trim().charAt(0).toUpperCase():"⚡"}
 
-function renderFocus(){
-  $("focusTotal").textContent=data.focus;
-  $("statFocus").textContent=data.focus;
-  $("focusBar").style.width=Math.min(100,data.focus/120*100)+"%";
-}
-
-function quickAsk(text){$("chatInput").value=text;sendMessage();}
-$("chatForm").addEventListener("submit",e=>{e.preventDefault();sendMessage();});
-function addMessage(text,who){
-  const div=document.createElement("div");div.className="message "+who;
-  div.textContent=text;$("chat").appendChild(div);$("chat").scrollTop=$("chat").scrollHeight;
-}
-function sendMessage(){
-  const input=$("chatInput"),q=input.value.trim();if(!q)return;
-  addMessage(q,"user");input.value="";
-  const answer=assistantReply(q);
-  setTimeout(()=>addMessage(answer,"bot"),180);
-}
-function assistantReply(q){
-  const s=q.toLowerCase();
-  if(/hallo|hey|hi\b|guten morgen|guten tag/.test(s))return "Hey! Schön, dass du da bist. Was möchtest du heute angehen?";
-  if(/motivation|motiviert|keine lust|motivier/.test(s))return "Du musst nicht alles auf einmal schaffen. Such dir eine kleine Aufgabe aus und fang einfach an. Jeder kleine Schritt zählt. ⚡";
-  if(/aufgabe|todo|erledigen|plan/.test(s)){
-    const open=data.tasks.filter(t=>!t.done);
-    return open.length?"Du hast noch "+open.length+" offene Aufgaben:\n"+open.slice(0,5).map(t=>"• "+t.name).join("\n"):"Du hast gerade keine offenen Aufgaben. Zeit, dir ein neues Ziel zu setzen!";
-  }
-  if(/tag|organis|tagesplan/.test(s))return "Ein einfacher Tagesplan:\n1. Schreibe deine wichtigsten Aufgaben auf.\n2. Beginne mit einer kleinen Aufgabe.\n3. Plane Pausen ein.\n4. Prüfe am Ende, was du geschafft hast.";
-  if(/lernen|schule|prüfung|hausaufgabe/.test(s))return "Lerntipp: Teile den Stoff in kleine Abschnitte. Lerne 20–25 Minuten konzentriert und mache danach eine kurze Pause. Erkläre das Gelernte anschließend mit deinen eigenen Worten.";
-  if(/geld|finanz|sparen|ausgabe/.test(s))return "Mit dem Finanzbereich kannst du Einnahmen und Ausgaben eintragen. So bekommst du einen besseren Überblick. Du kannst dort auch ein Sparziel für dich festlegen.";
-  if(/ziel|ziele/.test(s))return "Gute Ziele sind konkret und realistisch. Schreibe dein Ziel im Bereich „Ziele“ auf und teile es in kleine Schritte auf.";
-  if(/fokus|konzent|timer/.test(s))return "Öffne den Fokus-Bereich und starte einen Timer. Lege vorher fest, welche eine Sache du in dieser Zeit erledigen möchtest.";
-  if(/danke/.test(s))return "Gerne! Viel Erfolg mit deinem Tag. ✨";
-  if(/wer bist|dein name|pulse/.test(s))return "Ich bin der PULSE-Demo-Assistent. Ich kann dir bei Aufgaben, Planung, Lernen, Zielen und Fokus helfen.";
-  return "Danke für deine Frage! Ich bin momentan ein einfacher Demo-Assistent und kann noch nicht jede freie Frage verstehen. Ich kann dir aber bei Tagesplanung, Aufgaben, Lernen, Zielen, Motivation, Fokus und dem Finanzbereich helfen. Für echte Antworten auf beliebige Fragen müsste PULSE mit einer KI über einen sicheren Server verbunden werden.";
-}
-
-function choosePlan(plan){
-  data.selectedPlan=plan;save();
-  $("selectedPlan").textContent="Ausgewählt: "+plan;
-  toast("Demo-Auswahl gespeichert.");
-}
-function saveProfile(){
-  data.name=$("profileName").value.trim();save();updateProfile();toast("Profil gespeichert!");
-}
-function updateProfile(){
-  $("profileName").value=data.name||"";
-  $("avatar").textContent=data.name?data.name.trim().charAt(0).toUpperCase():"⚡";
-}
 function exportBackup(){
-  const payload={format:"PULSE_BACKUP_V1",exportedAt:new Date().toISOString(),data};
-  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download="pulse-backup.json";a.click();
-  URL.revokeObjectURL(url);
-  toast("Backup wurde erstellt.");
+const payload={format:"PULSE_BACKUP_V1",exportedAt:new Date().toISOString(),data};
+const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="pulse-backup.json";a.click();URL.revokeObjectURL(url);toast("Backup wurde erstellt.");
 }
 async function importBackupFile(event){
-  const file=event.target.files && event.target.files[0];
-  if(!file)return;
-  try{
-    const parsed=JSON.parse(await file.text());
-    const incoming=parsed && parsed.format==="PULSE_BACKUP_V1" ? parsed.data : null;
-    if(!incoming || !Array.isArray(incoming.tasks) || !Array.isArray(incoming.goals) || !Array.isArray(incoming.finance)){
-      throw new Error("Ungültiges Backup");
-    }
-    if(!confirm("Das aktuelle PULSE-Profil durch die Daten aus dem Backup ersetzen?"))return;
-    data={tasks:incoming.tasks,goals:incoming.goals,finance:incoming.finance,focus:Number(incoming.focus)||0,name:String(incoming.name||""),selectedPlan:String(incoming.selectedPlan||"")};
-    save();renderAll();updateProfile();
-    toast("Backup erfolgreich importiert.");
-  }catch(err){
-    toast("Backup konnte nicht gelesen werden.");
-  }finally{
-    event.target.value="";
-  }
+const file=event.target.files&&event.target.files[0];if(!file)return;
+try{
+const parsed=JSON.parse(await file.text()),incoming=parsed&&parsed.format==="PULSE_BACKUP_V1"?parsed.data:null;
+if(!incoming||!Array.isArray(incoming.tasks)||!Array.isArray(incoming.goals)||!Array.isArray(incoming.finance))throw new Error("Ungültiges Backup");
+if(!confirm("Das aktuelle PULSE-Profil durch die Daten aus dem Backup ersetzen?"))return;
+data={tasks:incoming.tasks,goals:incoming.goals,finance:incoming.finance,focus:Number(incoming.focus)||0,name:String(incoming.name||""),selectedPlan:String(incoming.selectedPlan||"")};
+save();renderAll();updateProfile();toast("Backup erfolgreich importiert.");
+}catch(err){toast("Backup konnte nicht gelesen werden.")}finally{event.target.value=""}
 }
 function clearData(){
-  if(!confirm("Möchtest du wirklich alle PULSE-Daten löschen?"))return;
-  data={tasks:[],goals:[],finance:[],focus:0,name:"",selectedPlan:""};
-  save();renderAll();updateProfile();$("selectedPlan").textContent="Du hast noch kein Paket ausgewählt.";
-  toast("Daten zurückgesetzt.");
+if(!confirm("Möchtest du wirklich alle PULSE-Daten löschen?"))return;
+data={tasks:[],goals:[],finance:[],focus:0,name:"",selectedPlan:""};save();renderAll();updateProfile();$("selectedPlan").textContent="Du hast noch kein Paket ausgewählt.";toast("Daten zurückgesetzt.");
 }
 function renderChart(){
-  const days=["Mo","Di","Mi","Do","Fr","Sa","So"];
-  const now=new Date();
-  const monday=new Date(now);
-  monday.setHours(0,0,0,0);
-  monday.setDate(now.getDate()-((now.getDay()+6)%7));
-  const values=days.map((_,i)=>{
-    const day=new Date(monday);
-    day.setDate(monday.getDate()+i);
-    const key=day.toDateString();
-    return data.tasks.filter(t=>{
-      if(!t.done)return false;
-      const stamp=t.completedAt||t.createdAt||(typeof t.id==="number"?new Date(t.id).toISOString():null);
-      return stamp&&new Date(stamp).toDateString()===key;
-    }).length;
-  });
-  const max=Math.max(1,...values);
-  $("weekChart").innerHTML=days.map((d,i)=>`<div class="bar-wrap"><div class="bar" style="height:${Math.max(5,values[i]/max*105)}px"></div>${d}</div>`).join("");
+const days=["Mo","Di","Mi","Do","Fr","Sa","So"],now=new Date(),monday=new Date(now);
+monday.setHours(0,0,0,0);monday.setDate(now.getDate()-((now.getDay()+6)%7));
+const values=days.map((_,i)=>{const day=new Date(monday);day.setDate(monday.getDate()+i);const key=day.toDateString();return data.tasks.filter(t=>{if(!t.done)return false;const stamp=t.completedAt||t.createdAt||(typeof t.id==="number"?new Date(t.id).toISOString():null);return stamp&&new Date(stamp).toDateString()===key}).length});
+const max=Math.max(1,...values);
+$("weekChart").innerHTML=days.map((d,i)=>`<div class="bar-wrap"><div class="bar" style="height:${Math.max(5,values[i]/max*105)}px"></div>${d}</div>`).join("");
 }
-function renderAll(){
-  renderTasks();renderGoals();renderFinance();renderFocus();renderChart();
-  $("selectedPlan").textContent=data.selectedPlan?"Ausgewählt: "+data.selectedPlan:"Du hast noch kein Paket ausgewählt.";
-}
+function renderAll(){renderTasks();renderGoals();renderFinance();renderFocus();renderChart();$("selectedPlan").textContent=data.selectedPlan?"Ausgewählt: "+data.selectedPlan:"Du hast noch kein Paket ausgewählt."}
 $("todayDate").textContent=new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 updateProfile();renderAll();updateTimer();
 </script>
